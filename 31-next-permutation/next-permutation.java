@@ -7,27 +7,17 @@ class Solution {
                 break;
             }
         }
-        if(index==-1){
-            int l=index+1;
-            int r=nums.length-1;
-            while(l<r){
-                int p=nums[r];
-                nums[r]=nums[l];
-                nums[l]=p;
-                r--;
-                l++;
+        if(index>=0){
+            for(int i=nums.length-1;i>0 && i>index ;i--){
+                if(nums[i]>nums[index]){
+                    temp=i;
+                    break;
+                }
             }
-            return;
+            int t=nums[temp];
+            nums[temp]=nums[index];
+            nums[index]=t;
         }
-        for(int i=nums.length-1;i>0 && i>index ;i--){
-            if(nums[i]>nums[index]){
-                temp=i;
-                break;
-            }
-        }
-        int t=nums[temp];
-        nums[temp]=nums[index];
-        nums[index]=t;
         int l=index+1;
         int r=nums.length-1;
         while(l<r){
